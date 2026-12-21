@@ -157,12 +157,12 @@ formula = <<~RUBY
       strategy :github_latest
     end
 
-  #{blocks.join("\n\n")}
-
     head do
       url "https://github.com/#{REPO}.git", branch: "main"
       depends_on "rust" => :build
     end
+
+  #{blocks.join("\n\n")}
 
     def install
       if build.head?
