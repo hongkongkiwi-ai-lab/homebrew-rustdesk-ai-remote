@@ -44,5 +44,6 @@ jobs:
           TAP_DIR="$(brew --repository)/Library/Taps/hongkongkiwi-ai-lab/homebrew-rustdesk-ai-remote"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -sfn "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust hongkongkiwi-ai-lab/rustdesk-ai-remote || true
           brew info hongkongkiwi-ai-lab/rustdesk-ai-remote/rd-mcp
           brew style hongkongkiwi-ai-lab/rustdesk-ai-remote/rd-mcp
