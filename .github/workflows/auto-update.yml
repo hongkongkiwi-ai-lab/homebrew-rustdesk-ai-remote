@@ -19,11 +19,14 @@ concurrency:
   group: auto-update-formula
   cancel-in-progress: false
 
+env:
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Sync Formula/rd-mcp.rb with latest release
         env:
