@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: auto-update-formula
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -29,15 +33,19 @@ jobs:
           TAG="${{ github.event.inputs.tag || github.event.client_payload.tag }}"
           ruby scripts/update-formula.rb "$TAG"
 
+      - name: Verify Ruby syntax
+        run: ruby -c Formula/rd-mcp.rb
+
       - name: Commit and push updated formula
         run: |
           if git diff --quiet Formula/rd-mcp.rb; then
             echo "Formula/rd-mcp.rb is already up to date."
             exit 0
           fi
-          VERSION=$(awk -F'"' '/^\s*version "/{print $2; exit}' Formula/rd-mcp.rb)
+          VERSION=$(awk -F'"' '/^[[:space:]]*version "/{print $2; exit}' Formula/rd-mcp.rb)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Formula/rd-mcp.rb
           git commit -m "rd-mcp ${VERSION}"
           git push origin HEAD:main
+          echo "Updated Formula/rd-mcp.rb to version ${VERSION}" >> "$GITHUB_STEP_SUMMARY"

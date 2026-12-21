@@ -167,11 +167,7 @@ formula = <<~RUBY
     def install
       if build.head?
         ENV["RDMCP_UPDATE_REPO"] = "#{REPO}"
-        cd "gateway" do
-          system "cargo", "build", "--release", "--locked", "--bin", "rd-mcp", "--bin", "rd-mcp-devices"
-          bin.install "target/release/rd-mcp"
-          bin.install "target/release/rd-mcp-devices"
-        end
+        system "cargo", "install", *std_cargo_args(path: "gateway"), "--bin", "rd-mcp", "--bin", "rd-mcp-devices"
       else
         bin.install "rd-mcp"
         bin.install "rd-mcp-devices" if File.exist?("rd-mcp-devices")

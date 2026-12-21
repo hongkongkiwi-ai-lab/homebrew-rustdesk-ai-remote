@@ -1,13 +1,12 @@
 class RdMcp < Formula
   desc "RustDesk AI Remote MCP gateway (rd-mcp & rd-mcp-devices)"
   homepage "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote"
-  license "AGPL-3.0-only"
-
   # Source build default until the first tagged precompiled release is auto-synced
   # by `.github/workflows/auto-update.yml` (scripts/update-formula.rb).
   url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote.git",
       branch: "main"
   version "0.1.0"
+  license "AGPL-3.0-only"
 
   head "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote.git",
        branch: "main"
@@ -21,11 +20,7 @@ class RdMcp < Formula
 
   def install
     ENV["RDMCP_UPDATE_REPO"] = "hongkongkiwi-ai-lab/rustdesk-ai-remote"
-    cd "gateway" do
-      system "cargo", "build", "--release", "--locked", "--bin", "rd-mcp", "--bin", "rd-mcp-devices"
-      bin.install "target/release/rd-mcp"
-      bin.install "target/release/rd-mcp-devices"
-    end
+    system "cargo", "install", *std_cargo_args(path: "gateway"), "--bin", "rd-mcp", "--bin", "rd-mcp-devices"
   end
 
   def caveats
