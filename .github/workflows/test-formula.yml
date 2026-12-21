@@ -47,3 +47,5 @@ jobs:
           brew trust hongkongkiwi-ai-lab/rustdesk-ai-remote || true
           brew info hongkongkiwi-ai-lab/rustdesk-ai-remote/rd-mcp
           brew style hongkongkiwi-ai-lab/rustdesk-ai-remote/rd-mcp
+          brew install --verbose hongkongkiwi-ai-lab/rustdesk-ai-remote/rd-mcp
+          brew test hongkongkiwi-ai-lab/rustdesk-ai-remote/rd-mcp
