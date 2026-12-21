@@ -1,7 +1,7 @@
 class RdMcp < Formula
   desc "RustDesk AI Remote MCP gateway (rd-mcp & rd-mcp-devices)"
   homepage "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote"
-  version "0.2.0"
+  version "0.3.0"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -16,23 +16,23 @@ class RdMcp < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.2.0/rd-mcp-0.2.0-aarch64-apple-darwin.tar.gz"
-      sha256 "32d42ffaab2940440979d757525ab843c5edbf75ca6d7efb45433f050edef775"
+      url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.3.0/rd-mcp-0.3.0-aarch64-apple-darwin.tar.gz"
+      sha256 "4af6befe886e6f4d5c54b5df7c18d7dce4fd5c5de15840a2bfd964283537f5e9"
     end
     on_intel do
-      url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.2.0/rd-mcp-0.2.0-x86_64-apple-darwin.tar.gz"
-      sha256 "bce35cabb7f06776b2c9df10925be6ee5e9c8b18466fd2e07848dc83b7697f28"
+      url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.3.0/rd-mcp-0.3.0-x86_64-apple-darwin.tar.gz"
+      sha256 "3c0561c3d848344c3f40d4f6582a24a3b384ad90e08a072cc24ffd8e6f95451d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.2.0/rd-mcp-0.2.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e2e71097b9e56a042230686d991772a8cdc07be626fc470b468315a22eeaacbe"
+      url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.3.0/rd-mcp-0.3.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "bba9400690b5a1fd579e7ec787e0bf3d7016e11c705685e15a97f85e3581832b"
     end
     on_intel do
-      url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.2.0/rd-mcp-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7037feed94de55d153d21eb137e8a877e6ae38b630db4a6ff73dcaff4e767686"
+      url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.3.0/rd-mcp-0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "5600801cd0bb871d4f4c49e90388f064862adfccd7472842d8ffa608aed99d3f"
     end
   end
 
