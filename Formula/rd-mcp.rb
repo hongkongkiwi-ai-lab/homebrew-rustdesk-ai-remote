@@ -26,14 +26,14 @@ class RdMcp < Formula
     end
   end
 
-  head do
-    url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote.git", branch: "main"
-    depends_on "rust" => :build
-  end
-
   livecheck do
     url :homepage
     strategy :github_latest
+  end
+
+  head do
+    url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote.git", branch: "main"
+    depends_on "rust" => :build
   end
 
   def install

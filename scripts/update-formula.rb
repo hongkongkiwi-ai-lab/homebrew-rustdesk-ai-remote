@@ -154,14 +154,14 @@ formula = <<~RUBY
 
   #{blocks.join("\n\n")}
 
-    head do
-      url "https://github.com/#{REPO}.git", branch: "main"
-      depends_on "rust" => :build
-    end
-
     livecheck do
       url :homepage
       strategy :github_latest
+    end
+
+    head do
+      url "https://github.com/#{REPO}.git", branch: "main"
+      depends_on "rust" => :build
     end
 
     def install
