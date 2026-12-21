@@ -4,6 +4,11 @@ class RdMcp < Formula
   version "0.2.0"
   license "AGPL-3.0-only"
 
+  livecheck do
+    url :homepage
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.2.0/rd-mcp-0.2.0-aarch64-apple-darwin.tar.gz"
@@ -24,11 +29,6 @@ class RdMcp < Formula
       url "https://github.com/hongkongkiwi-ai-lab/rustdesk-ai-remote/releases/download/v0.2.0/rd-mcp-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
       sha256 "7037feed94de55d153d21eb137e8a877e6ae38b630db4a6ff73dcaff4e767686"
     end
-  end
-
-  livecheck do
-    url :homepage
-    strategy :github_latest
   end
 
   head do

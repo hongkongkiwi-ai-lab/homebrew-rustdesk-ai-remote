@@ -152,12 +152,12 @@ formula = <<~RUBY
     version "#{version}"
     license "AGPL-3.0-only"
 
-  #{blocks.join("\n\n")}
-
     livecheck do
       url :homepage
       strategy :github_latest
     end
+
+  #{blocks.join("\n\n")}
 
     head do
       url "https://github.com/#{REPO}.git", branch: "main"
