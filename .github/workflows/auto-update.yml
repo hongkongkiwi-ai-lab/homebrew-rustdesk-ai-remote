@@ -32,8 +32,8 @@ jobs:
         env:
           UPSTREAM_REPO: hongkongkiwi-ai-lab/rustdesk-ai-remote
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.inputs.tag || github.event.client_payload.tag }}
         run: |
-          TAG="${{ github.event.inputs.tag || github.event.client_payload.tag }}"
           ruby scripts/update-formula.rb "$TAG"
 
       - name: Verify Ruby syntax

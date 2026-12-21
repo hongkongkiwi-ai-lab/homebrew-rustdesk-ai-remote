@@ -17,6 +17,9 @@ require "uri"
 
 REPO = ENV.fetch("UPSTREAM_REPO", "hongkongkiwi-ai-lab/rustdesk-ai-remote")
 TAG = ARGV[0]&.strip
+if TAG && !TAG.empty? && TAG !~ /\Av?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\z/
+  abort "Invalid release tag format: #{TAG.inspect}"
+end
 FORMULA_PATH = File.expand_path("../Formula/rd-mcp.rb", __dir__)
 
 def http_get(url, redirects = 5)
