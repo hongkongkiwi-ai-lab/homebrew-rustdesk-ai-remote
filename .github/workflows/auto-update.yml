@@ -1,0 +1,43 @@
+name: Auto-update Formula from rustdesk-ai-remote Releases
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  repository_dispatch:
+    types: [release-published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional release tag (e.g. v0.2.0); omit for latest"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync Formula/rd-mcp.rb with latest release
+        env:
+          UPSTREAM_REPO: hongkongkiwi-ai-lab/rustdesk-ai-remote
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.event.client_payload.tag }}"
+          ruby scripts/update-formula.rb "$TAG"
+
+      - name: Commit and push updated formula
+        run: |
+          if git diff --quiet Formula/rd-mcp.rb; then
+            echo "Formula/rd-mcp.rb is already up to date."
+            exit 0
+          fi
+          VERSION=$(awk -F'"' '/^\s*version "/{print $2; exit}' Formula/rd-mcp.rb)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/rd-mcp.rb
+          git commit -m "rd-mcp ${VERSION}"
+          git push origin HEAD:main
